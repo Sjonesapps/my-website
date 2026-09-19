@@ -767,6 +767,136 @@
     }
     .before-after__label--before { color: #ef4444; background: rgba(239,68,68,.1); border: 1px solid rgba(239,68,68,.2); }
     .before-after__label--after { color: #22c55e; background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.2); }
+
+    /* HOMEPAGE DIAGNOSTIC */
+    .yos-dx {
+      padding: 4.5rem 0;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(249,115,22,.10) 0%, transparent 58%),
+        radial-gradient(circle at 82% 100%, rgba(0,119,255,.12) 0%, transparent 60%),
+        var(--bg-alt);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .yos-dx__inner { max-width: 820px; }
+    .yos-dx__hero { text-align: center; margin-bottom: 2.25rem; }
+    .yos-dx__hero h2 {
+      background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent;
+      font-size: clamp(1.9rem, 4.4vw, 2.9rem); line-height: 1.12; margin: 0 auto .9rem;
+    }
+    .yos-dx__sub { color: var(--muted); font-size: 1.05rem; max-width: 620px; margin: 0 auto; }
+    .yos-dx__meta {
+      display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap;
+      margin-top: 1.1rem; color: var(--muted); font-size: .82rem; font-weight: 600;
+    }
+    .yos-dx__meta span::before { content: '✓'; color: #22c55e; margin-right: .4rem; font-weight: 800; }
+
+    .yos-dx__board {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 18px 46px rgba(0,0,0,.28);
+    }
+
+    .yos-dx__progress { display: flex; gap: .4rem; margin-bottom: 1.5rem; }
+    .yos-dx__pip {
+      flex: 1; height: 4px; border-radius: 999px;
+      background: rgba(255,255,255,.1); transition: background .35s ease;
+    }
+    .yos-dx__pip.is-done { background: var(--action); }
+
+    .yos-dx__step { animation: yosDxIn .38s ease both; }
+    .yos-dx__step + .yos-dx__step { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.08); }
+    @keyframes yosDxIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    .yos-dx__q {
+      font-size: 1.22rem; font-weight: 800; color: var(--text);
+      letter-spacing: -.01em; margin-bottom: 1rem; line-height: 1.3;
+    }
+    .yos-dx__options { display: grid; gap: .65rem; }
+    .yos-dx__opt {
+      display: block; width: 100%; text-align: left; cursor: pointer;
+      font: inherit; color: var(--text);
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 10px; padding: .95rem 1.1rem;
+      transition: border-color .18s, background .18s, transform .18s;
+    }
+    .yos-dx__opt:hover:not(:disabled) {
+      border-color: var(--action); background: rgba(249,115,22,.08); transform: translateY(-1px);
+    }
+    .yos-dx__opt:focus-visible { outline: 2px solid var(--primary-light); outline-offset: 2px; }
+    .yos-dx__opt strong { display: block; font-weight: 700; font-size: 1rem; }
+    .yos-dx__opt em { display: block; font-style: normal; color: var(--muted); font-size: .86rem; margin-top: .2rem; }
+    .yos-dx__opt[aria-pressed="true"] { border-color: var(--action); background: rgba(249,115,22,.14); }
+    .yos-dx__opt:disabled { cursor: default; opacity: .45; }
+    .yos-dx__opt[aria-pressed="true"]:disabled { opacity: 1; }
+
+    .yos-dx__answered {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      flex-wrap: wrap; padding: .7rem 0; color: var(--muted); font-size: .9rem;
+    }
+    .yos-dx__answered b { color: var(--text); font-weight: 700; }
+    .yos-dx__change {
+      background: none; border: 0; padding: 0; cursor: pointer; font: inherit;
+      color: var(--primary-light); font-size: .84rem; font-weight: 700; text-decoration: underline;
+    }
+    .yos-dx__change:hover { color: var(--action); }
+
+    .yos-dx__result { animation: yosDxIn .45s ease both; }
+    .yos-dx__result-kicker {
+      color: var(--action); font-size: .74rem; font-weight: 800;
+      letter-spacing: 2px; text-transform: uppercase; margin-bottom: .6rem;
+    }
+    .yos-dx__result h3 {
+      font-size: clamp(1.35rem, 3vw, 1.75rem); line-height: 1.25; margin-bottom: .85rem; color: var(--text);
+    }
+    .yos-dx__result p { color: var(--muted); font-size: 1rem; }
+    .yos-dx__stat {
+      display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap;
+      margin: 1.25rem 0; padding: 1rem 1.15rem;
+      background: rgba(249,115,22,.09); border: 1px solid rgba(249,115,22,.26); border-radius: 10px;
+    }
+    .yos-dx__stat b { font-size: 1.6rem; font-weight: 800; color: var(--action); line-height: 1; }
+    .yos-dx__stat span { color: var(--text); font-size: .95rem; }
+    .yos-dx__match {
+      display: flex; align-items: center; gap: .9rem;
+      margin: 1.25rem 0; padding: 1rem 1.15rem;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: 10px;
+    }
+    .yos-dx__match-dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 10px; }
+    .yos-dx__match-name { font-weight: 800; color: var(--text); }
+    .yos-dx__match-role { color: var(--muted); font-size: .88rem; }
+    .yos-dx__next { margin: 1.25rem 0 0; padding-left: 1.1rem; }
+    .yos-dx__next li { color: var(--muted); font-size: .95rem; margin-bottom: .45rem; }
+    .yos-dx__next li::marker { color: var(--action); }
+    .yos-dx__actions {
+      display: flex; gap: .85rem; flex-wrap: wrap; align-items: center;
+      margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .yos-dx__actions .cta { padding: .9rem 1.6rem; font-size: .97rem; }
+    .yos-dx__restart {
+      background: none; border: 0; cursor: pointer; font: inherit;
+      color: var(--muted); font-size: .88rem; font-weight: 600; text-decoration: underline;
+    }
+    .yos-dx__restart:hover { color: var(--action); }
+    .yos-dx__nopressure { color: var(--muted); font-size: .84rem; margin-top: 1rem; }
+
+    @media (max-width: 640px) {
+      .yos-dx { padding: 3.25rem 0; }
+      .yos-dx__board { padding: 1.25rem; border-radius: 12px; }
+      .yos-dx__q { font-size: 1.1rem; }
+      .yos-dx__opt { padding: .85rem 1rem; }
+      .yos-dx__meta { gap: .75rem; font-size: .78rem; }
+      .yos-dx__actions { flex-direction: column; align-items: stretch; }
+      .yos-dx__actions .cta { width: 100%; text-align: center; }
+      .yos-dx__stat b { font-size: 1.35rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .yos-dx__step, .yos-dx__result { animation: none; }
+      .yos-dx__opt:hover:not(:disabled) { transform: none; }
+    }
   </style>
 
   <script>
@@ -900,6 +1030,27 @@
           </div>
         </div>
         <p class="hero-proof__caption">You keep working. Peter keeps your website moving.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOMEPAGE DIAGNOSTIC -->
+  <section class="yos-dx" id="whats-eating-your-week" aria-labelledby="yos-dx-title">
+    <div class="wrapper yos-dx__inner">
+      <div class="yos-dx__hero">
+        <div class="kicker">60-Second Diagnostic</div>
+        <h2 id="yos-dx-title">What's quietly eating 10 hours of your week?</h2>
+        <p class="yos-dx__sub">Three questions. You'll get an honest read on which job to hand off first—and what it's costing you to keep doing it yourself.</p>
+        <div class="yos-dx__meta">
+          <span>No email required</span>
+          <span>No signup</span>
+          <span>Answer on this page</span>
+        </div>
+      </div>
+
+      <div class="yos-dx__board" id="yos-dx-board">
+        <div class="yos-dx__progress" id="yos-dx-progress" aria-hidden="true"></div>
+        <div id="yos-dx-flow" aria-live="polite"></div>
       </div>
     </div>
   </section>
@@ -1241,6 +1392,497 @@
         });
       });
     }
+  </script>
+  <!-- HOMEPAGE DIAGNOSTIC -->
+  <script>
+  (function () {
+    var flow = document.getElementById('yos-dx-flow');
+    var progressEl = document.getElementById('yos-dx-progress');
+    if (!flow || !progressEl) return;
+
+    var DIAGNOSTIC_ID = 'homepage_week_diagnostic';
+
+    var PATH_QUESTION = {
+      id: 'path',
+      q: 'Which of these costs you the most right now?',
+      options: [
+        { value: 'followup', label: 'Quotes and leads I never follow up on', hint: 'The work is won or lost after the estimate goes out.' },
+        { value: 'calls', label: 'Calls and messages I can’t get to', hint: 'The phone rings while your hands are already full.' },
+        { value: 'website', label: 'Website changes that never get made', hint: 'The site is a month—or a year—behind the business.' }
+      ]
+    };
+
+    var PATHS = {
+      followup: {
+        label: 'Follow-up and quotes',
+        biztech: 'Garry',
+        role: 'Sales Follow-Up BizTech',
+        href: '/biztechs/garry/',
+        color: 'var(--garry)',
+        opener: 'Follow-up is the cheapest revenue in your business, and it’s the first thing to slip when the week gets full.',
+        headlines: {
+          low: 'You’re close. A little structure would keep every quote moving.',
+          mid: 'Quotes are going out faster than they’re being chased.',
+          high: 'You’re losing work you already earned.'
+        },
+        steps: [
+          'Garry picks up every quote the moment it goes out and keeps a reply sequence running.',
+          'You get a short daily list: who replied, who went quiet, who is ready to close.',
+          'Nothing sits past 48 hours without a nudge—whether or not you’re at your desk.'
+        ],
+        questions: [
+          {
+            id: 'volume',
+            q: 'How many quotes or leads go out in a typical week?',
+            options: [
+              { value: 'low', label: '1–5', hint: 'Every single one matters.', weight: 1, insight: 'At your volume each quote carries real weight, so a single missed follow-up is a meaningful share of the month.' },
+              { value: 'mid', label: '6–20', hint: 'Enough to lose track of.', weight: 2, insight: 'That’s exactly the volume where memory stops working and quotes start aging out quietly.' },
+              { value: 'high', label: '20 or more', hint: 'Too many to chase by memory.', weight: 3, insight: 'At that volume, follow-up is a full job on its own—no one closes it in the gaps between other work.' }
+            ]
+          },
+          {
+            id: 'speed',
+            q: 'When a new lead comes in, how fast do you actually reply?',
+            options: [
+              { value: 'fast', label: 'Within the hour', hint: 'Sharp—when you’re at your desk.', weight: 1, insight: 'Your response time is strong. The gap is what happens after the first reply, not before it.' },
+              { value: 'sameday', label: 'Same day, usually', hint: 'Good, not automatic.', weight: 2, insight: 'Same-day is respectable, but the leads that come in during a job are the ones that decide your month.' },
+              { value: 'slow', label: 'A day or two—sometimes longer', hint: 'The lead has already called someone else.', weight: 3, insight: 'By day two most buyers have already talked to a competitor. Speed is costing you more than price is.' }
+            ]
+          },
+          {
+            id: 'tracking',
+            q: 'After you send a quote, what happens next?',
+            options: [
+              { value: 'system', label: 'It’s in a CRM with reminders', hint: 'A real system.', weight: 1, insight: 'You have the system. What’s missing is someone to actually work it every day.' },
+              { value: 'manual', label: 'A spreadsheet or notes app', hint: 'Only as good as the last update.', weight: 2, insight: 'A manual list only works on the days you have time to update it—which are the days you least need it.' },
+              { value: 'memory', label: 'I follow up when I remember', hint: 'Which is not most of the time.', weight: 3, insight: 'Memory-based follow-up is where the money leaks. The quotes you forget were the ones already half-sold.' }
+            ]
+          }
+        ]
+      },
+      calls: {
+        label: 'Calls and messages',
+        biztech: 'Penny',
+        role: 'Front-Desk BizTech',
+        href: '/biztechs/penny/',
+        color: 'var(--penny)',
+        opener: 'A missed call is rarely a message. It’s usually a customer who moves to the next name on the list.',
+        headlines: {
+          low: 'Your front desk mostly holds. The cracks are at the edges.',
+          mid: 'Calls are getting through to voicemail, not to you.',
+          high: 'Your phone is turning customers away while you work.'
+        },
+        steps: [
+          'Penny answers, qualifies, and routes every call and text—including nights and weekends.',
+          'You get the real messages only: who called, what they need, how urgent it is.',
+          'Bookings and callbacks land on your calendar instead of in a voicemail queue.'
+        ],
+        questions: [
+          {
+            id: 'missed',
+            q: 'How many calls go to voicemail in a normal week?',
+            options: [
+              { value: 'few', label: 'A handful', hint: 'You catch most of them.', weight: 1, insight: 'You catch most calls, so the fix is coverage at the edges rather than a rebuild of your whole front desk.' },
+              { value: 'some', label: 'Most of them, while I’m on a job', hint: 'The job wins, the call loses.', weight: 2, insight: 'Every hour on a job is an hour your phone is unattended—and that’s when new customers call.' },
+              { value: 'many', label: 'I’ve stopped counting', hint: 'That’s a number worth knowing.', weight: 3, insight: 'When missed calls stop being countable, they’ve stopped being exceptions. That’s a structural gap, not a busy week.' }
+            ]
+          },
+          {
+            id: 'after',
+            q: 'What happens to a call that comes in after hours?',
+            options: [
+              { value: 'covered', label: 'Someone or something answers', hint: 'You have coverage.', weight: 1, insight: 'After-hours is handled, so your loss is concentrated in the working day when you’re heads-down.' },
+              { value: 'voicemail', label: 'Voicemail—I call back next day', hint: 'If the day allows.', weight: 2, insight: 'Next-day callbacks work until the next day fills up, which is most days.' },
+              { value: 'lost', label: 'Honestly, it’s probably lost', hint: 'No answer, no record.', weight: 3, insight: 'Calls that arrive after hours and leave no record are invisible losses—you never learn what they were worth.' }
+            ]
+          },
+          {
+            id: 'channel',
+            q: 'Where else do customers try to reach you?',
+            options: [
+              { value: 'phone', label: 'Phone, mostly', hint: 'One channel to cover.', weight: 1, insight: 'A single channel is the easiest thing in the world to cover properly.' },
+              { value: 'mixed', label: 'Text and phone, about evenly', hint: 'Two inboxes, one you.', weight: 2, insight: 'Two channels means two places to check, and texts are the ones that sit unanswered the longest.' },
+              { value: 'every', label: 'Text, DMs, email, web forms—everywhere', hint: 'No single inbox.', weight: 3, insight: 'With messages scattered across that many channels, something is always unanswered and you can’t tell what.' }
+            ]
+          }
+        ]
+      },
+      website: {
+        label: 'Website and online presence',
+        biztech: 'Peter',
+        role: 'Website BizTech',
+        href: '/biztechs/peter/',
+        color: 'var(--peter)',
+        opener: 'A website only earns its keep when it stays current. The moment it falls behind the business, it starts working against you.',
+        headlines: {
+          low: 'Small backlog, easy win. This should not be sitting on your list.',
+          mid: 'Your website is running a few months behind your business.',
+          high: 'Your site is out of date, and you’re the bottleneck.'
+        },
+        steps: [
+          'Peter clears the backlog first—every edit you’ve been putting off, in one pass.',
+          'After that you text changes the way you’d text an employee, and they go live the same day.',
+          'New reviews, photos, and service pages get added as they happen, not quarterly.'
+        ],
+        questions: [
+          {
+            id: 'backlog',
+            q: 'What’s sitting on your website to-do list right now?',
+            options: [
+              { value: 'small', label: 'One or two small edits', hint: 'Quick, if anyone had the time.', weight: 1, insight: 'A short list is the cheapest possible fix—and the most annoying one to keep carrying.' },
+              { value: 'pile', label: 'A handful of pages and updates', hint: 'It keeps growing.', weight: 2, insight: 'Backlogs like that grow faster than they shrink, because each new item arrives before the last one is done.' },
+              { value: 'stalled', label: 'A redesign I started and never finished', hint: 'Stalled halfway.', weight: 3, insight: 'A half-finished redesign is worse than no redesign—it blocks small updates while delivering none of the upside.' }
+            ]
+          },
+          {
+            id: 'who',
+            q: 'Who actually updates the site today?',
+            options: [
+              { value: 'agency', label: 'An agency or freelancer', hint: 'Costs money, waits on their queue.', weight: 2, insight: 'Paying per change trains you to batch and delay updates, which is why the site drifts out of date.' },
+              { value: 'me', label: 'Me, between jobs', hint: 'After hours, usually.', weight: 3, insight: 'Website work done after hours is the first thing cut when the day runs long—so it rarely gets done at all.' },
+              { value: 'nobody', label: 'Nobody—it hasn’t changed in months', hint: 'Frozen in time.', weight: 3, insight: 'An unmaintained site quietly tells visitors the business may not be active. That’s an expensive impression.' }
+            ]
+          },
+          {
+            id: 'cost',
+            q: 'What’s the last change you wanted but skipped?',
+            options: [
+              { value: 'content', label: 'New photos, reviews, or copy', hint: 'Proof you already earned.', weight: 1, insight: 'Reviews and photos are proof you’ve already earned. Leaving them off the site wastes work you’ve already done.' },
+              { value: 'page', label: 'A whole new service or location page', hint: 'Work you can’t be found for.', weight: 2, insight: 'Every service without a page is work people can’t find you for, no matter how well you do it.' },
+              { value: 'leads', label: 'Something to actually capture leads', hint: 'Traffic with nowhere to go.', weight: 3, insight: 'Traffic with no capture path is the most expensive kind. You’re paying for visitors and letting them leave.' }
+            ]
+          }
+        ]
+      }
+    };
+
+    var TOTAL_STEPS = 4;
+
+    /* ---------- analytics ---------- */
+    var sessionId = (function () {
+      var key = 'yos_dx_session_id';
+      try {
+        var existing = sessionStorage.getItem(key);
+        if (existing) return existing;
+      } catch (e) {}
+      var id = 'dx_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+      try { sessionStorage.setItem(key, id); } catch (e) {}
+      return id;
+    })();
+
+    window.__yosDiagnosticEvents = window.__yosDiagnosticEvents || [];
+
+    function track(name, params) {
+      var payload = { diagnostic_id: DIAGNOSTIC_ID, diagnostic_session_id: sessionId, page_path: window.location.pathname };
+      if (params) { for (var k in params) { if (Object.prototype.hasOwnProperty.call(params, k)) payload[k] = params[k]; } }
+      var record = { event: name, ts: Date.now(), params: payload };
+      window.__yosDiagnosticEvents.push(record);
+      try {
+        window.dataLayer = window.dataLayer || [];
+        var dl = { event: name };
+        for (var k2 in payload) { if (Object.prototype.hasOwnProperty.call(payload, k2)) dl[k2] = payload[k2]; }
+        window.dataLayer.push(dl);
+      } catch (e) {}
+      if (typeof window.gtag === 'function') { try { window.gtag('event', name, payload); } catch (e) {} }
+      try { sessionStorage.setItem('yos_dx_last_event', JSON.stringify(record)); } catch (e) {}
+    }
+
+    /* ---------- state ---------- */
+    var state = { path: null, answers: {}, startedAt: null, completed: false };
+
+    function persist() {
+      try {
+        sessionStorage.setItem('yos_dx_state', JSON.stringify({
+          session_id: sessionId, path: state.path, answers: state.answers, completed: state.completed
+        }));
+      } catch (e) {}
+    }
+
+    function answeredCount() {
+      var n = state.path ? 1 : 0;
+      if (!state.path) return n;
+      var qs = PATHS[state.path].questions;
+      for (var i = 0; i < qs.length; i++) { if (state.answers[qs[i].id]) n++; }
+      return n;
+    }
+
+    function answersFlat() {
+      if (!state.path) return '';
+      var qs = PATHS[state.path].questions, parts = [];
+      for (var i = 0; i < qs.length; i++) {
+        var a = state.answers[qs[i].id];
+        if (a) parts.push(qs[i].id + ':' + a.value);
+      }
+      return parts.join('|');
+    }
+
+    function score() {
+      var qs = PATHS[state.path].questions, total = 0;
+      for (var i = 0; i < qs.length; i++) {
+        var a = state.answers[qs[i].id];
+        if (a) total += a.weight;
+      }
+      return total;
+    }
+
+    function band(s) { return s <= 4 ? 'low' : (s <= 7 ? 'mid' : 'high'); }
+
+    function hoursFor(s) {
+      if (s <= 4) return '2–4';
+      if (s <= 6) return '4–7';
+      if (s <= 8) return '7–11';
+      return '10–14';
+    }
+
+    function driver() {
+      var qs = PATHS[state.path].questions, best = null;
+      for (var i = 0; i < qs.length; i++) {
+        var a = state.answers[qs[i].id];
+        if (a && (!best || a.weight > best.weight)) best = a;
+      }
+      return best;
+    }
+
+    /* ---------- rendering ---------- */
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+
+    function renderProgress() {
+      progressEl.innerHTML = '';
+      var done = answeredCount();
+      for (var i = 0; i < TOTAL_STEPS; i++) {
+        var pip = el('div', 'yos-dx__pip' + (i < done ? ' is-done' : ''));
+        progressEl.appendChild(pip);
+      }
+    }
+
+    function renderAnswered(labelText, valueText, onChange) {
+      var row = el('div', 'yos-dx__answered');
+      var left = el('div');
+      left.appendChild(document.createTextNode(labelText + ' '));
+      left.appendChild(el('b', null, valueText));
+      row.appendChild(left);
+      var btn = el('button', 'yos-dx__change', 'Change');
+      btn.type = 'button';
+      btn.addEventListener('click', onChange);
+      row.appendChild(btn);
+      return row;
+    }
+
+    function renderQuestion(question, onPick) {
+      var step = el('div', 'yos-dx__step');
+      var q = el('p', 'yos-dx__q', question.q);
+      q.tabIndex = -1;
+      step.appendChild(q);
+      var opts = el('div', 'yos-dx__options');
+      opts.setAttribute('role', 'group');
+      opts.setAttribute('aria-label', question.q);
+      question.options.forEach(function (opt) {
+        var b = el('button', 'yos-dx__opt');
+        b.type = 'button';
+        b.setAttribute('aria-pressed', 'false');
+        b.appendChild(el('strong', null, opt.label));
+        if (opt.hint) b.appendChild(el('em', null, opt.hint));
+        b.addEventListener('click', function () {
+          b.setAttribute('aria-pressed', 'true');
+          Array.prototype.forEach.call(opts.querySelectorAll('.yos-dx__opt'), function (o) { o.disabled = true; });
+          onPick(opt);
+        });
+        opts.appendChild(b);
+      });
+      step.appendChild(opts);
+      step._focusTarget = q;
+      return step;
+    }
+
+    function renderResult() {
+      var path = PATHS[state.path];
+      var s = score();
+      var b = band(s);
+      var d = driver();
+      var wrap = el('div', 'yos-dx__step yos-dx__result');
+
+      wrap.appendChild(el('div', 'yos-dx__result-kicker', 'Your read'));
+      var h = el('h3', null, path.headlines[b]);
+      h.tabIndex = -1;
+      wrap.appendChild(h);
+      wrap.appendChild(el('p', null, path.opener + ' ' + (d ? d.insight : '')));
+
+      var stat = el('div', 'yos-dx__stat');
+      stat.appendChild(el('b', null, hoursFor(s) + ' hrs/week'));
+      stat.appendChild(el('span', null, 'is what this job realistically costs a business answering the way you just did.'));
+      wrap.appendChild(stat);
+
+      var match = el('div', 'yos-dx__match');
+      var dot = el('span', 'yos-dx__match-dot');
+      dot.style.background = path.color;
+      match.appendChild(dot);
+      var who = el('div');
+      who.appendChild(el('div', 'yos-dx__match-name', 'Best fit: ' + path.biztech));
+      who.appendChild(el('div', 'yos-dx__match-role', path.role + ' · built for ' + path.label.toLowerCase()));
+      match.appendChild(who);
+      wrap.appendChild(match);
+
+      var list = el('ul', 'yos-dx__next');
+      path.steps.forEach(function (t) { list.appendChild(el('li', null, t)); });
+      wrap.appendChild(list);
+
+      var actions = el('div', 'yos-dx__actions');
+      var primary = el('a', 'cta', 'Meet ' + path.biztech);
+      primary.href = path.href;
+      primary.addEventListener('click', function () {
+        track('diagnostic_cta_click', {
+          diagnostic_path: state.path, cta_id: 'meet_biztech', cta_label: 'Meet ' + path.biztech,
+          cta_href: path.href, recommended_biztech: path.biztech, diagnostic_score: s, transport_type: 'beacon'
+        });
+      });
+      actions.appendChild(primary);
+
+      var secondary = el('a', 'cta-outline', 'Tell us what needs doing');
+      secondary.href = '#hire-your-first-employee';
+      secondary.addEventListener('click', function () {
+        track('diagnostic_cta_click', {
+          diagnostic_path: state.path, cta_id: 'engagement_form', cta_label: 'Tell us what needs doing',
+          cta_href: '#hire-your-first-employee', recommended_biztech: path.biztech, diagnostic_score: s
+        });
+      });
+      actions.appendChild(secondary);
+
+      var restart = el('button', 'yos-dx__restart', 'Start over');
+      restart.type = 'button';
+      restart.addEventListener('click', function () {
+        track('diagnostic_restart', { diagnostic_path: state.path, from_completed: true });
+        state = { path: null, answers: {}, startedAt: null, completed: false };
+        persist();
+        render(true);
+      });
+      actions.appendChild(restart);
+      wrap.appendChild(actions);
+
+      wrap.appendChild(el('p', 'yos-dx__nopressure', 'No obligation either way—you can take this read and handle it yourself.'));
+      wrap._focusTarget = h;
+      return wrap;
+    }
+
+    function render(focusNew) {
+      var previousCount = flow.childElementCount;
+      flow.innerHTML = '';
+      var focusTarget = null;
+
+      if (!state.path) {
+        var step = renderQuestion(PATH_QUESTION, function (opt) {
+          if (!state.startedAt) {
+            state.startedAt = Date.now();
+            track('diagnostic_start', { entry_point: 'homepage_section' });
+          }
+          state.path = opt.value;
+          state.answers = {};
+          persist();
+          track('diagnostic_path_select', { diagnostic_path: opt.value, path_label: PATHS[opt.value].label });
+          track('diagnostic_answer', {
+            diagnostic_path: opt.value, question_id: 'path', question_index: 0,
+            answer_value: opt.value, answer_label: opt.label
+          });
+          render(true);
+        });
+        flow.appendChild(step);
+        focusTarget = step._focusTarget;
+        renderProgress();
+        if (focusNew && focusTarget) try { focusTarget.focus({ preventScroll: true }); } catch (e) {}
+        return;
+      }
+
+      var path = PATHS[state.path];
+
+      flow.appendChild(renderAnswered('Biggest cost right now:', path.label, function () {
+        track('diagnostic_answer_change', { diagnostic_path: state.path, question_id: 'path' });
+        state.path = null; state.answers = {}; state.completed = false;
+        persist(); render(true);
+      }));
+
+      var pending = null;
+      for (var i = 0; i < path.questions.length; i++) {
+        var question = path.questions[i];
+        var answer = state.answers[question.id];
+        if (answer) {
+          flow.appendChild(renderAnswered(question.q, answer.label, (function (qid, qIndex) {
+            return function () {
+              track('diagnostic_answer_change', { diagnostic_path: state.path, question_id: qid, question_index: qIndex + 1 });
+              var qs = PATHS[state.path].questions;
+              for (var j = qIndex; j < qs.length; j++) { delete state.answers[qs[j].id]; }
+              state.completed = false;
+              persist(); render(true);
+            };
+          })(question.id, i)));
+        } else {
+          pending = { question: question, index: i };
+          break;
+        }
+      }
+
+      if (pending) {
+        var qStep = renderQuestion(pending.question, (function (question, index) {
+          return function (opt) {
+            state.answers[question.id] = { value: opt.value, label: opt.label, weight: opt.weight, insight: opt.insight };
+            persist();
+            track('diagnostic_answer', {
+              diagnostic_path: state.path, question_id: question.id, question_index: index + 1,
+              answer_value: opt.value, answer_label: opt.label, answer_weight: opt.weight
+            });
+            render(true);
+          };
+        })(pending.question, pending.index));
+        flow.appendChild(qStep);
+        focusTarget = qStep._focusTarget;
+      } else {
+        var result = renderResult();
+        flow.appendChild(result);
+        focusTarget = result._focusTarget;
+        if (!state.completed) {
+          state.completed = true;
+          persist();
+          var s = score();
+          track('diagnostic_complete', {
+            diagnostic_path: state.path, diagnostic_score: s, diagnostic_band: band(s),
+            estimated_hours: hoursFor(s), recommended_biztech: path.biztech,
+            answers: answersFlat(), questions_answered: answeredCount(),
+            duration_ms: state.startedAt ? (Date.now() - state.startedAt) : null
+          });
+        }
+      }
+
+      renderProgress();
+      if (focusNew && previousCount > 0 && focusTarget) {
+        try { focusTarget.focus({ preventScroll: true }); } catch (e) {}
+      }
+    }
+
+    var viewTracked = false;
+    function trackView() {
+      if (viewTracked) return;
+      viewTracked = true;
+      track('diagnostic_view', {});
+    }
+    var section = document.getElementById('whats-eating-your-week');
+    if (section && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          trackView();
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.3 });
+      io.observe(section);
+    } else {
+      trackView();
+    }
+
+    render(false);
+  })();
   </script>
   <script src="/site-header.js" defer></script>
 </body>
