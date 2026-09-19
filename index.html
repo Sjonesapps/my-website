@@ -815,7 +815,9 @@
       letter-spacing: -.01em; margin-bottom: 1rem; line-height: 1.3;
     }
     /* focus landing targets are non-interactive; they are focused only to announce new content */
-    .yos-dx__q:focus, .yos-dx__result h3:focus { outline: none; }
+    .yos-dx__q:focus, .yos-dx__result h3:focus,
+    .yos-dx__insight p:focus, .yos-dx__diagnosis p:focus,
+    .yos-dx__workflow-title:focus, .yos-dx__step:focus { outline: none; }
     .yos-dx__options { display: grid; gap: .65rem; }
     .yos-dx__opt {
       display: block; width: 100%; text-align: left; cursor: pointer;
@@ -1037,6 +1039,83 @@ body.demo-interaction-first .yos-dx__actions { margin-top:1.25rem; }
 body.demo-interaction-first .yos-dx__restart { color:#7d90aa; }
 body.demo-interaction-first .yos-dx__nopressure { color:#6f8299; }
 
+/* ---- workflow preview: what the first week actually looks like ---- */
+.yos-dx__workflow {
+  margin-top:1.15rem; padding:1.25rem; border-radius:12px;
+  background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.1);
+}
+.yos-dx__workflow-title {
+  font-size:1.02rem; font-weight:800; color:#fff; line-height:1.35; margin:0 0 .9rem;
+}
+.yos-dx__steps { list-style:none; margin:0; padding:0; counter-reset:yosdx; }
+.yos-dx__steps li {
+  counter-increment:yosdx; position:relative; padding-left:2.1rem;
+  color:#c3cfdf; font-size:.97rem; line-height:1.5;
+}
+.yos-dx__steps li + li { margin-top:.85rem; }
+.yos-dx__steps li::before {
+  content:counter(yosdx); position:absolute; left:0; top:.05rem;
+  width:1.45rem; height:1.45rem; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(249,115,22,.16); border:1px solid rgba(249,115,22,.4);
+  color:var(--action); font-size:.76rem; font-weight:800;
+}
+/* trust clarifier — kept out of the opening screen on purpose */
+.yos-dx__trust {
+  display:flex; gap:.6rem; align-items:flex-start;
+  margin-top:1.15rem; padding:.75rem .9rem; border-radius:10px;
+  background:rgba(34,197,94,.08); border:1px solid rgba(34,197,94,.22);
+  color:#a9c9b4; font-size:.87rem; line-height:1.5;
+}
+.yos-dx__trust::before { content:'✓'; color:#22c55e; font-weight:800; flex:0 0 auto; }
+
+/* ---- result moment ---- */
+.yos-dx__diagnosis {
+  margin-top:1.4rem; padding:1.15rem 1.25rem; border-radius:12px;
+  background:rgba(255,255,255,.04); border-left:3px solid var(--action);
+}
+.yos-dx__diagnosis p { color:#dbe4f0; font-size:1.02rem; line-height:1.55; }
+.yos-dx__handoff {
+  margin-top:1rem; padding:1rem 1.15rem; border-radius:10px;
+  background:rgba(0,119,255,.09); border:1px solid rgba(0,119,255,.24);
+}
+.yos-dx__handoff-label {
+  font-size:.7rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+  color:#7fb4ff; margin-bottom:.4rem;
+}
+.yos-dx__handoff p { color:#cfdcec; font-size:.97rem; line-height:1.5; }
+
+/* one-sentence explainer + control boundary, shown before any contact CTA */
+.yos-dx__boundary {
+  margin-top:1.15rem; padding:1.1rem 1.25rem; border-radius:12px;
+  background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.1);
+}
+.yos-dx__boundary p { color:#c3cfdf; font-size:.97rem; line-height:1.55; }
+.yos-dx__boundary p + p { margin-top:.6rem; }
+.yos-dx__boundary b { color:#fff; font-weight:700; }
+
+/* ---- share moment ---- */
+.yos-dx__share {
+  margin-top:1.4rem; padding-top:1.3rem; border-top:1px solid rgba(255,255,255,.08);
+}
+.yos-dx__share p { color:#93a6c0; font-size:.92rem; line-height:1.5; margin:0 0 .75rem; }
+.yos-dx__share-row { display:flex; gap:.65rem; flex-wrap:wrap; align-items:center; }
+.yos-dx__share-btn {
+  background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.16);
+  border-radius:9px; padding:.6rem 1rem; cursor:pointer; font:inherit;
+  color:#dbe4f0; font-size:.88rem; font-weight:700;
+}
+.yos-dx__share-btn:hover { border-color:rgba(255,255,255,.32); background:rgba(255,255,255,.09); }
+.yos-dx__share-btn:focus-visible { outline:2px solid var(--primary-light); outline-offset:2px; }
+.yos-dx__share-status { color:#7fcf9b; font-size:.85rem; font-weight:600; }
+
+@media (max-width: 640px) {
+  .yos-dx__workflow, .yos-dx__solution, .yos-dx__boundary { padding:1rem; }
+  .yos-dx__steps li { padding-left:1.9rem; font-size:.94rem; }
+  .yos-dx__share-row { flex-direction:column; align-items:stretch; }
+  .yos-dx__share-btn { width:100%; }
+}
+
 /* ---- faint hamburger escape hatch ---- */
 .yos-esc {
   position:fixed; top:clamp(.85rem,2.4vw,1.5rem); right:clamp(.85rem,2.4vw,1.5rem); z-index:60;
@@ -1059,6 +1138,8 @@ body.demo-interaction-first .yos-dx__nopressure { color:#6f8299; }
   opacity:0; visibility:hidden; transition:opacity .22s ease, visibility .22s ease;
 }
 .yos-esc-panel.is-open { opacity:1; visibility:visible; }
+/* class sets display:flex, so the hidden attribute needs restating to stay inert */
+.yos-esc-panel[hidden] { display:none; }
 .yos-esc-panel a {
   color:#dbe4f0; font-size:clamp(1.1rem,3.4vw,1.45rem); font-weight:700;
   padding:.5rem 1rem; letter-spacing:-.01em;
@@ -1177,12 +1258,12 @@ body.yos-esc-locked { overflow:hidden; }
           <span class="yos-dx__brand-word">YourOS</span>
         </div>
         <p class="yos-dx__orient">
-          <b>Welcome to Your Operating System.</b>
-          You built the business. We help you grow it — with the operations and systems that carry the work you shouldn’t still be carrying.
+          <b>You built this business. You’re still the one running it.</b>
+          Answer two things and you’ll see where work is getting dropped while you’re busy — and who would pick it up.
         </p>
         <div class="kicker">Welcome to YourOS</div>
-        <h2 id="yos-dx-title">How much business are you losing while you’re busy running your business?</h2>
-        <p class="yos-dx__sub">Where is it slipping through?</p>
+        <h2 id="yos-dx-title">While you’re out doing the work, your business is quietly losing some.</h2>
+        <p class="yos-dx__sub">Which one sounds like your week?</p>
         <div class="yos-dx__meta">
           <span>No email required</span>
           <span>No signup</span>
@@ -1544,198 +1625,149 @@ body.yos-esc-locked { overflow:hidden; }
 
     var DIAGNOSTIC_ID = 'homepage_week_diagnostic';
 
-    var PATH_QUESTION = {
-      id: 'path',
-      hideQ: true,
-      q: 'Where is it slipping through?',
-      /* Mature product order: Peter (website) first and default, then Penny,
-         then Garry. "Not sure" stays last as the catch-all. */
-      options: [
-        { value: 'website', label: 'A website I keep neglecting' },
-        { value: 'calls',   label: 'Calls I can’t answer in time' },
-        { value: 'leads',   label: 'Leads I never get back to' },
-        { value: 'quotes',  label: 'Quotes that go cold' },
-        { value: 'unsure',  label: 'I’m not sure—I just know something is being missed' }
-      ]
-    };
-
-    /* Mature product order: Peter, then Penny, then Garry. */
+    /* Mature product order: Peter (website) first, Penny second, Garry third.
+       "Not sure" stays last as the catch-all. */
     var BIZTECHS = {
       peter: { name: 'Peter', role: 'Website BizTech',         href: '/biztechs/peter/', color: 'var(--peter)' },
       penny: { name: 'Penny', role: 'Front-Desk BizTech',      href: '/biztechs/penny/', color: 'var(--penny)' },
       garry: { name: 'Garry', role: 'Sales Follow-Up BizTech', href: '/biztechs/garry/', color: 'var(--garry)' }
     };
 
-    /* One path per opening choice. Each path asks exactly one quantified
-       follow-up, then reveals the insight and the matched BizTech inline. */
+    /* Entry choices are named in the owner's language — the specific thing that
+       is leaking — not in product or AI language. */
+    var ENTRY_QUESTION = {
+      id: 'entry',
+      hideQ: true,
+      q: 'Which one sounds like your week?',
+      options: [
+        { value: 'website', label: 'My website isn’t bringing in calls or messages', hint: 'People find it. Nothing happens.' },
+        { value: 'calls',   label: 'I miss calls while I’m out working',             hint: 'The phone rings when my hands are full.' },
+        { value: 'quotes',  label: 'Quotes and leads go cold before I follow up',    hint: 'I send it, then the day takes over.' },
+        { value: 'unsure',  label: 'Something’s leaking — I can’t tell what',        hint: 'I just know work is getting missed.' }
+      ]
+    };
+
+    /* One path per entry choice. Each path shows: one mini-education insight,
+       then exactly one measurable question, then a concrete workflow preview.
+       Nothing else about the product is dumped on the visitor. */
     var PATHS = {
       website: {
-        label: 'A website I keep neglecting',
+        label: 'My website isn’t bringing in calls or messages',
         biztech: 'peter',
+        insight: 'A site that stops producing conversations is almost never a design problem. It is a currency problem — the jobs, reviews and services you have added since it went up are not on it, so a visitor cannot tell whether you are busy, nearby, or still doing the thing they need.',
         question: {
-          id: 'site_age',
-          q: 'When did you last change anything on your website?',
+          id: 'site_freshness',
+          q: 'When did anything on your site last change?',
           options: [
-            {
-              value: 'months', label: 'A few months back', hint: 'It’s a little behind.', weight: 1,
-              insight: [
-                'A few months is usually a few new reviews, a few finished jobs, and at least one service you now offer that the site never mentions.',
-                'A website is not a project you finish, it is inventory you keep current. The gap between what you actually do and what the site says is the part costing you.'
-              ]
-            },
-            {
-              value: 'year', label: 'Over a year ago', hint: 'I keep meaning to get to it.', weight: 2,
-              insight: [
-                'A year-old site is a year of proof you earned and never published.',
-                'Visitors cannot tell “busy” from “closed.” A site that has not changed quietly suggests the business may not be active — and that impression forms before anybody reads a word.'
-              ]
-            },
-            {
-              value: 'never', label: 'I honestly can’t remember', hint: 'It’s been on my list forever.', weight: 3,
-              insight: [
-                'If you cannot remember, it has been long enough that the site is describing a business you used to run.',
-                'The reason it never gets done is not the work — most edits take minutes. It is that nobody owns it, so it loses to every job that has a deadline.'
-              ]
-            }
+            { value: 'month',  label: 'In the last month or so', hint: 'It’s roughly current.', weight: 1,
+              diagnosis: 'Your site is close to current, so the gap is smaller than most — but the jobs and reviews from the last few weeks are still the proof a visitor is looking for and cannot see.' },
+            { value: 'year',   label: 'Sometime this year',      hint: 'I keep meaning to get to it.', weight: 2,
+              diagnosis: 'Months of finished work, new reviews and at least one service you now offer never made it onto the site. Visitors are deciding on an older, smaller version of your business.' },
+            { value: 'never',  label: 'I honestly can’t remember', hint: 'It’s been on my list forever.', weight: 3,
+              diagnosis: 'Your site is describing a business you used to run. Visitors cannot tell "busy" from "closed," and that impression forms before they read a word.' }
           ]
         },
-        solution: 'Peter clears the whole backlog in one pass, then you text changes the way you would text an employee — new reviews, photos, a service page — and they go live the same day.'
+        workflow: {
+          title: 'How Peter would handle this',
+          steps: [
+            'Peter reads the site against what you actually do now — services, area you cover, pricing, recent work — and sends you the gap list.',
+            'He clears the whole backlog in one pass: recent jobs, new reviews, the service you added and never listed.',
+            'After that you text him changes the way you would text an employee. "Add this review." It goes up the same day.'
+          ],
+          trust: 'Peter shows you every change before it publishes. Nothing goes live on your site without your approval.'
+        },
+        handoff: 'One pass to bring the site current, then same-day text edits. You approve each change before it publishes.'
       },
 
       calls: {
-        label: 'Calls I can’t answer in time',
+        label: 'I miss calls while I’m out working',
         biztech: 'penny',
+        insight: 'Most people calling a small business do not leave a voicemail — they call the next name on the list. A missed call is usually not a message you can return later; it is a customer you never find out about.',
         question: {
           id: 'calls_missed',
           q: 'In a normal week, how many calls go to voicemail while you’re working?',
           options: [
-            {
-              value: 'few', label: 'A couple', hint: 'I catch most of them.', weight: 1,
-              insight: [
-                'A couple a week is still about a hundred missed calls a year.',
-                'Most people calling a small business do not leave a voicemail — they call the next name on the list. A missed call is usually not a message you can return; it is a customer you never found out about.'
-              ]
-            },
-            {
-              value: 'some', label: 'Five or six', hint: 'Every time I’m on a job.', weight: 2,
-              insight: [
-                'Six a week is roughly 300 calls a year that ring out while your hands are full.',
-                'The pattern is the real problem: you miss calls exactly when you are busiest, which is exactly when you are most likely to be somebody’s first call. Your best hours are your worst coverage.'
-              ]
-            },
-            {
-              value: 'many', label: 'Most of them—I call back when I can', hint: 'Either the phone wins or the job does.', weight: 3,
-              insight: [
-                'When most calls go to voicemail, the phone has quietly stopped being a way into your business.',
-                'Callbacks work until the callback list is longer than the day. Past that point the phone is not a lead source any more, it is a guilt list — and the people on it have already hired somebody else.'
-              ]
-            }
+            { value: 'few',  label: 'One or two',   hint: 'I catch most of them.', weight: 1,
+              diagnosis: 'Two a week is still about a hundred calls a year that ring out — and you only ever hear back from the few who bother to try twice.' },
+            { value: 'some', label: 'Five or six',  hint: 'Every time I’m on a job.', weight: 2,
+              diagnosis: 'Six a week is roughly 300 calls a year. The pattern is the real problem: you miss them exactly when you are busiest, which is exactly when you are most likely to be somebody’s first call.' },
+            { value: 'many', label: 'Most of them — I call back when I can', hint: 'Either the phone wins or the job does.', weight: 3,
+              diagnosis: 'When most calls go to voicemail, the phone has quietly stopped being a way into your business. The callback list is now longer than the day, and the people on it have already hired somebody else.' }
           ]
         },
-        solution: 'Penny answers every call and text — days, nights, weekends — finds out what the caller needs, books the job straight onto your calendar, and sends you only the messages that actually need you.'
-      },
-
-      leads: {
-        label: 'Leads I never get back to',
-        biztech: 'garry',
-        question: {
-          id: 'lead_volume',
-          q: 'About how many leads a week never get a second touch?',
-          options: [
-            {
-              value: 'few', label: 'One or two a week', hint: 'The day just gets away from me.', weight: 1,
-              insight: [
-                'Two a week is about a hundred a year — and every one of them contacted you first.',
-                'That is the cheapest pipeline you will ever have. No ad spend, no cold calling. It only needs somebody whose job is to answer while the person is still interested.'
-              ]
-            },
-            {
-              value: 'some', label: 'Around five a week', hint: 'More than I’d like to admit.', weight: 2,
-              insight: [
-                'Five a week is roughly 250 a year walking past your door with their hand already up.',
-                'At that rate you are past what memory can hold. This is not a discipline problem, it is a capacity problem — and capacity problems get fixed by adding somebody, not by trying harder.'
-              ]
-            },
-            {
-              value: 'many', label: 'Ten or more—I’ve stopped counting', hint: 'It’s a pile now, not a list.', weight: 3,
-              insight: [
-                'Ten a week is 500 a year. If even one in ten would have bought, that is 50 jobs you already paid to generate.',
-                'Once the number is too big to count, it stops being a backlog and starts being your actual conversion rate. Nothing changes until follow-up belongs to someone full time.'
-              ]
-            }
-          ]
+        workflow: {
+          title: 'How Penny would handle this',
+          steps: [
+            'Penny answers every call and text — evenings and weekends included — and finds out what the caller actually needs.',
+            'Straightforward jobs go straight onto your calendar, with the details already collected.',
+            'You get a short message only for the ones that genuinely need you, with the context attached.'
+          ],
+          trust: 'Penny identifies herself as an AI assistant on every call, and hands the conversation to you the moment it needs a human.'
         },
-        solution: 'Garry picks up every new lead the minute it lands, replies while they are still looking at their phone, and keeps checking in until they answer or tell you no. You get one short list a day: who replied, who went quiet, who is ready to book.'
+        handoff: 'Penny takes the phone during your working hours first. You keep the calendar and every judgment call.'
       },
 
       quotes: {
-        label: 'Quotes that go cold',
+        label: 'Quotes and leads go cold before I follow up',
         biztech: 'garry',
+        insight: 'Most buyers never actually say no — they go quiet, and quiet gets counted as a no. The expensive part of a quote is everything before you hit send; following up is the cheapest step in the process and the one that gets skipped.',
         question: {
           id: 'quote_followup',
-          q: 'Of the quotes you send, how many never get a second contact?',
+          q: 'Of the quotes and leads you send out, how many get a second contact?',
           options: [
-            {
-              value: 'few', label: 'A few here and there', hint: 'Mostly the smaller ones.', weight: 1,
-              insight: [
-                'Even a few a month adds up to dozens of priced jobs a year that ended at “I’ll think about it.”',
-                'A quote with no follow-up is not a lost bid, it is an unfinished one. Most buyers never actually say no — they just go quiet, and quiet gets counted as no.'
-              ]
-            },
-            {
-              value: 'half', label: 'About half of them', hint: 'If they don’t call me, that’s usually it.', weight: 2,
-              insight: [
-                'Half your quotes means half the work you already did — measuring, pricing, writing it up — stops earning the moment you hit send.',
-                'The expensive part of a quote is everything before it goes out. Following up is the cheapest step in the whole process, and it is the one that gets skipped.'
-              ]
-            },
-            {
-              value: 'most', label: 'Almost all of them', hint: 'I send it and hope.', weight: 3,
-              insight: [
-                'Send-and-hope means your close rate is really just your “customer remembered you” rate.',
-                'Quotes go cold on a schedule — a few days of interest, then they hire whoever checked in. Nothing about your price changed. Somebody else simply showed up.'
-              ]
-            }
+            { value: 'most', label: 'Most of them', hint: 'I stay on the bigger ones.', weight: 1,
+              diagnosis: 'You are already doing the part that works — just unevenly, and usually only on the jobs big enough to remember. The smaller ones are where the leak is.' },
+            { value: 'half', label: 'About half',   hint: 'If they don’t call me, that’s usually it.', weight: 2,
+              diagnosis: 'Half your quotes means half the work you already did — measuring, pricing, writing it up — stops earning the moment you hit send.' },
+            { value: 'none', label: 'Almost none — I send it and hope', hint: 'Then I find out months later.', weight: 3,
+              diagnosis: 'Send-and-hope makes your close rate really just your "customer remembered you" rate. Quotes go cold on a schedule, and people hire whoever checked in.' }
           ]
         },
-        solution: 'Garry follows every quote you send — a check-in at day two, day five, and day twelve, written in your voice — and tells you the moment somebody is ready to sign. Nothing sits untouched past 48 hours.'
+        workflow: {
+          title: 'How Garry would handle this',
+          steps: [
+            'Garry picks up every new lead and every quote the day it goes out — nothing sits untouched past 48 hours.',
+            'He checks in at day two, day five and day twelve, written in your voice, until they answer or tell you no.',
+            'You get one short list a day: who replied, who went quiet, who is ready to book.'
+          ],
+          trust: 'Garry never changes a price, discounts, or commits you to a date. Anything outside the agreed script comes to you first.'
+        },
+        handoff: 'Garry takes follow-up on new quotes only, on your wording. Pricing and commitments stay with you.'
       },
 
       unsure: {
-        label: 'I’m not sure—I just know something is being missed',
+        label: 'Something’s leaking — I can’t tell what',
         biztech: 'penny',
+        insight: 'Not knowing is the finding. The missed contacts you notice are always the minority — the rest do not announce themselves, so the first job is not plugging the leak, it is making it countable.',
         question: {
           id: 'unsure_volume',
-          q: 'Best guess: in a normal week, how many people reach out and never hear back?',
+          q: 'Best guess — in a normal week, how many people reach out and never hear back?',
           options: [
-            {
-              value: 'few', label: 'A couple', hint: 'That I know of.', weight: 1,
-              insight: [
-                'A couple a week is about a hundred a year — and that is a floor, not a ceiling, because you are only counting the ones you found out about.',
-                'The ones you notice are always the minority. Missed contacts do not announce themselves; you usually learn about them when somebody mentions they tried you first.'
-              ]
-            },
-            {
-              value: 'some', label: 'Five or ten', hint: 'I’d rather not know the real number.', weight: 2,
-              insight: [
-                'Five to ten a week is 250 to 500 people a year who tried to give you their business.',
-                'At that volume it is not a busy-week problem, it is a coverage problem. No amount of getting organised closes a gap that only opens while you are already working.'
-              ]
-            },
-            {
-              value: 'unknown', label: 'No idea—that’s the part that bothers me', hint: 'I can’t see it, so I can’t count it.', weight: 3,
-              insight: [
-                'Not knowing is the finding. Every owner who measures this for the first time is surprised by the number.',
-                'You cannot fix what you cannot see. The first job is not plugging the leak, it is making the leak visible — so a week from now you have a count instead of a feeling.'
-              ]
-            }
+            { value: 'few',     label: 'A couple',       hint: 'That I know of.', weight: 1,
+              diagnosis: 'A couple a week is about a hundred a year, and that is a floor rather than a ceiling — you are only counting the ones you happened to find out about.' },
+            { value: 'some',    label: 'Five or ten',    hint: 'I’d rather not know the real number.', weight: 2,
+              diagnosis: 'Five to ten a week is 250 to 500 people a year who tried to give you their business. At that volume it is a coverage problem, not a busy-week problem.' },
+            { value: 'unknown', label: 'No idea — that’s the part that bothers me', hint: 'I can’t see it, so I can’t count it.', weight: 3,
+              diagnosis: 'You cannot fix what you cannot see, and every owner who measures this for the first time is surprised by the number. Step one is a count instead of a feeling.' }
           ]
         },
-        solution: 'Start where the losses are invisible. Penny answers every call and text, logs who reached out and what they wanted, and hands you the tally. Within a week you have the real number instead of a feeling — and she is already handling it.'
+        workflow: {
+          title: 'How we’d find it',
+          steps: [
+            'Penny answers every call and text for one week and logs who reached out and what they wanted.',
+            'At the end of the week you get the tally — the real number, sorted by what people were asking for.',
+            'Whatever is biggest in that tally decides what gets handed off next. Nothing is assumed before then.'
+          ],
+          trust: 'Penny identifies herself as an AI assistant on every call, and hands the conversation to you the moment it needs a human.'
+        },
+        handoff: 'One week of Penny answering and logging, then you decide what to hand off based on the actual tally.'
       }
     };
 
-    /* ---------- analytics ---------- */
+    /* ---------- analytics ----------
+       Demo instrumentation only. No names, emails, phone numbers or free text
+       are captured — every parameter below is a fixed enum, a count, or a
+       random per-tab session id. */
     var sessionId = (function () {
       var key = 'yos_dx_session_id';
       try {
@@ -1765,20 +1797,43 @@ body.yos-esc-locked { overflow:hidden; }
     }
 
     /* ---------- state ---------- */
-    var state = { path: null, answer: null, startedAt: null, completed: false };
+    var state = { path: null, answer: null, workflowSeen: false, resultOpen: false, startedAt: null };
+    var firedWorkflow = {}, firedResult = {};
 
     function persist() {
       try {
         sessionStorage.setItem('yos_dx_state', JSON.stringify({
           session_id: sessionId, path: state.path,
-          answer: state.answer ? state.answer.value : null, completed: state.completed
+          answer: state.answer ? state.answer.value : null,
+          workflow_seen: state.workflowSeen, result_open: state.resultOpen
         }));
       } catch (e) {}
     }
 
     function band(w) { return w === 1 ? 'low' : (w === 2 ? 'mid' : 'high'); }
 
-    /* ---------- rendering ---------- */
+    function baseParams() {
+      var p = {};
+      if (state.path) {
+        p.entry_id = state.path;
+        p.diagnostic_path = state.path;
+        p.recommended_biztech = BIZTECHS[PATHS[state.path].biztech].name;
+      }
+      if (state.answer) {
+        p.answer_value = state.answer.value;
+        p.answer_weight = state.answer.weight;
+        p.diagnostic_band = band(state.answer.weight);
+      }
+      return p;
+    }
+
+    function withBase(extra) {
+      var p = baseParams();
+      if (extra) { for (var k in extra) { if (Object.prototype.hasOwnProperty.call(extra, k)) p[k] = extra[k]; } }
+      return p;
+    }
+
+    /* ---------- rendering helpers ---------- */
     function el(tag, cls, text) {
       var n = document.createElement(tag);
       if (cls) n.className = cls;
@@ -1834,92 +1889,213 @@ body.yos-esc-locked { overflow:hidden; }
       return step;
     }
 
-    function renderResult() {
-      var path = PATHS[state.path];
-      var bt = BIZTECHS[path.biztech];
-      var a = state.answer;
-      var wrap = el('div', 'yos-dx__step yos-dx__result');
-
-      /* mini-education insight */
-      var insight = el('div', 'yos-dx__insight');
-      insight.appendChild(el('div', 'yos-dx__insight-label', 'What that usually means'));
-      var firstP = null;
-      a.insight.forEach(function (t) {
-        var p = el('p', null, t);
-        if (!firstP) { firstP = p; p.tabIndex = -1; }
-        insight.appendChild(p);
-      });
-      wrap.appendChild(insight);
-
-      /* matched BizTech solution + CTA, inline */
-      var sol = el('div', 'yos-dx__solution');
+    function matchRow(bt, headline) {
       var match = el('div', 'yos-dx__match');
       var dot = el('span', 'yos-dx__match-dot');
       dot.style.background = bt.color;
       match.appendChild(dot);
       var who = el('div');
-      who.appendChild(el('div', 'yos-dx__match-name', bt.name + ' handles this one'));
+      who.appendChild(el('div', 'yos-dx__match-name', headline));
       who.appendChild(el('div', 'yos-dx__match-role', bt.role));
       match.appendChild(who);
-      sol.appendChild(match);
-      sol.appendChild(el('p', null, path.solution));
+      return match;
+    }
 
-      var actions = el('div', 'yos-dx__actions');
-      var primary = el('a', 'cta', 'Meet ' + bt.name);
-      primary.href = bt.href;
-      primary.addEventListener('click', function () {
-        track('diagnostic_cta_click', {
-          diagnostic_path: state.path, cta_id: 'meet_biztech', cta_label: 'Meet ' + bt.name,
-          cta_href: bt.href, recommended_biztech: bt.name, answer_value: a.value, transport_type: 'beacon'
-        });
-      });
-      actions.appendChild(primary);
-
-      var secondary = el('a', 'cta-outline', 'Tell us what needs doing');
-      secondary.href = '/hire-a-biztech/';
-      secondary.addEventListener('click', function () {
-        track('diagnostic_cta_click', {
-          diagnostic_path: state.path, cta_id: 'hire_a_biztech', cta_label: 'Tell us what needs doing',
-          cta_href: '/hire-a-biztech/', recommended_biztech: bt.name, answer_value: a.value
-        });
-      });
-      actions.appendChild(secondary);
-
+    function restartButton() {
       var restart = el('button', 'yos-dx__restart', 'Start over');
       restart.type = 'button';
       restart.addEventListener('click', function () {
-        track('diagnostic_restart', { diagnostic_path: state.path, from_completed: true });
-        state = { path: null, answer: null, startedAt: null, completed: false };
+        track('diagnostic_restart', withBase({ from_stage: state.resultOpen ? 'result' : (state.answer ? 'workflow' : 'question') }));
+        state = { path: null, answer: null, workflowSeen: false, resultOpen: false, startedAt: null };
         persist();
         render(true);
       });
-      actions.appendChild(restart);
+      return restart;
+    }
+
+    /* ---------- step 2: one insight, then exactly one measurable question ---------- */
+    function renderInsight(path) {
+      var insight = el('div', 'yos-dx__insight');
+      insight.appendChild(el('div', 'yos-dx__insight-label', 'What that usually means'));
+      var p = el('p', null, path.insight);
+      p.tabIndex = -1;
+      insight.appendChild(p);
+      insight._focusTarget = p;
+      return insight;
+    }
+
+    /* ---------- step 3: concrete workflow preview ---------- */
+    function renderWorkflow(path) {
+      var bt = BIZTECHS[path.biztech];
+      var wrap = el('div', 'yos-dx__step yos-dx__result');
+
+      var sol = el('div', 'yos-dx__workflow');
+      sol.appendChild(matchRow(bt, bt.name + ' handles this one'));
+      var title = el('p', 'yos-dx__workflow-title', path.workflow.title);
+      title.tabIndex = -1;
+      sol.appendChild(title);
+
+      var ol = el('ol', 'yos-dx__steps');
+      path.workflow.steps.forEach(function (s) { ol.appendChild(el('li', null, s)); });
+      sol.appendChild(ol);
+
+      /* trust clarifier lives here, not on the opening screen */
+      sol.appendChild(el('p', 'yos-dx__trust', path.workflow.trust));
+
+      var actions = el('div', 'yos-dx__actions');
+      /* Low-risk next step. No hire, no contact, no form — this only reveals
+         what the first handoff would be. */
+      var preview = el('button', 'cta', 'Preview the first handoff');
+      preview.type = 'button';
+      preview.addEventListener('click', function () {
+        state.resultOpen = true;
+        persist();
+        render(true);
+      });
+      actions.appendChild(preview);
+      actions.appendChild(restartButton());
       sol.appendChild(actions);
-      sol.appendChild(el('p', 'yos-dx__nopressure', 'No obligation either way—you can take this read and handle it yourself.'));
       wrap.appendChild(sol);
 
-      wrap._focusTarget = firstP;
+      wrap._focusTarget = title;
       return wrap;
     }
 
+    /* ---------- step 4: shareable result moment ---------- */
+    function resultSummary(path, a) {
+      var bt = BIZTECHS[path.biztech];
+      return 'YourOS read — ' + path.label + '\n\n' + a.diagnosis +
+             '\n\nLikely first handoff (' + bt.name + ', ' + bt.role + '): ' + path.handoff;
+    }
+
+    function renderResult(path) {
+      var bt = BIZTECHS[path.biztech];
+      var a = state.answer;
+      var wrap = el('div', 'yos-dx__step yos-dx__result');
+
+      wrap.appendChild(el('div', 'yos-dx__result-kicker', 'Your read'));
+      var diag = el('div', 'yos-dx__diagnosis');
+      var diagP = el('p', null, a.diagnosis);
+      diagP.tabIndex = -1;
+      diag.appendChild(diagP);
+      wrap.appendChild(diag);
+
+      var handoff = el('div', 'yos-dx__handoff');
+      handoff.appendChild(el('div', 'yos-dx__handoff-label', 'Likely first handoff'));
+      handoff.appendChild(el('p', null, bt.name + ' — ' + path.handoff));
+      wrap.appendChild(handoff);
+
+      /* One sentence on what YourOS is, plus the control boundary — both
+         shown before any hire or contact action. */
+      var boundary = el('div', 'yos-dx__boundary');
+      var what = el('p');
+      what.appendChild(el('b', null, 'What YourOS is: '));
+      what.appendChild(document.createTextNode('you rent a BizTech — an AI employee trained for one job — for a flat monthly rate, instead of hiring for it.'));
+      boundary.appendChild(what);
+      var control = el('p');
+      control.appendChild(el('b', null, 'You stay the decision-maker. '));
+      control.appendChild(document.createTextNode('Your BizTech handles the workload you define, inside the limits you set. Anything outside those limits — a price, a commitment, a change to your site — comes back to you for approval before it happens.'));
+      boundary.appendChild(control);
+      wrap.appendChild(boundary);
+
+      /* Contact CTAs, only now that the workflow and the boundary are on screen. */
+      var actions = el('div', 'yos-dx__actions');
+      var primary = el('a', 'cta', 'Tell us what needs doing');
+      primary.href = '/hire-a-biztech/';
+      primary.addEventListener('click', function () {
+        track('diagnostic_cta_click', withBase({
+          cta_id: 'hire_a_biztech', cta_label: 'Tell us what needs doing',
+          cta_href: '/hire-a-biztech/', cta_stage: 'result', transport_type: 'beacon'
+        }));
+      });
+      actions.appendChild(primary);
+
+      var secondary = el('a', 'cta-outline', 'See how ' + bt.name + ' works');
+      secondary.href = bt.href;
+      secondary.addEventListener('click', function () {
+        track('diagnostic_cta_click', withBase({
+          cta_id: 'meet_biztech', cta_label: 'See how ' + bt.name + ' works',
+          cta_href: bt.href, cta_stage: 'result', transport_type: 'beacon'
+        }));
+      });
+      actions.appendChild(secondary);
+      actions.appendChild(restartButton());
+      wrap.appendChild(actions);
+
+      wrap.appendChild(el('p', 'yos-dx__nopressure', 'No obligation either way — you can take this read and handle it yourself.'));
+
+      /* Share moment. Plain offer, no incentive, no pressure. */
+      var share = el('div', 'yos-dx__share');
+      share.appendChild(el('p', null, 'Know another owner dealing with this? Send them the read.'));
+      var row = el('div', 'yos-dx__share-row');
+      var status = el('span', 'yos-dx__share-status');
+      status.setAttribute('role', 'status');
+      var summary = resultSummary(path, a);
+      var shareUrl = window.location.origin + window.location.pathname;
+
+      var copyBtn = el('button', 'yos-dx__share-btn', 'Copy this read');
+      copyBtn.type = 'button';
+      copyBtn.addEventListener('click', function () {
+        var text = summary + '\n\n' + shareUrl;
+        /* Always copy — the button says copy, so it copies on every platform.
+           The click is the tracked event; the clipboard outcome only drives
+           the on-screen confirmation. */
+        track('diagnostic_share_click', withBase({ share_method: 'copy', share_target: 'result_summary' }));
+        var done = function (outcome) {
+          status.textContent = outcome === 'failed' ? 'Couldn’t copy — select the text above instead.' : 'Copied.';
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done('copied'); }, function () { fallbackCopy(text, done); });
+          return;
+        }
+        fallbackCopy(text, done);
+      });
+      row.appendChild(copyBtn);
+      row.appendChild(status);
+      share.appendChild(row);
+      wrap.appendChild(share);
+
+      wrap._focusTarget = diagP;
+      return wrap;
+    }
+
+    function fallbackCopy(text, done) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done('copied');
+      } catch (e) {
+        done('failed');
+      }
+    }
+
+    /* ---------- flow ---------- */
     function render(focusNew) {
       var previousCount = flow.childElementCount;
       flow.innerHTML = '';
       progressEl.innerHTML = '';
       var focusTarget = null;
 
-      /* Step 1 — the five openers, on screen immediately. */
+      /* Step 1 — the entry choices, on screen immediately. */
       if (!state.path) {
-        var step = renderQuestion(PATH_QUESTION, function (opt) {
+        var step = renderQuestion(ENTRY_QUESTION, function (opt) {
           if (!state.startedAt) {
             state.startedAt = Date.now();
-            track('diagnostic_start', { entry_point: 'homepage_section' });
+            track('diagnostic_start', { entry_point: 'homepage_shell' });
           }
           state.path = opt.value;
           state.answer = null;
-          state.completed = false;
+          state.workflowSeen = false;
+          state.resultOpen = false;
           persist();
-          track('diagnostic_path_select', { diagnostic_path: opt.value, path_label: PATHS[opt.value].label });
+          track('diagnostic_entry_select', withBase({ entry_label: PATHS[opt.value].label }));
           render(true);
         });
         flow.appendChild(step);
@@ -1930,45 +2106,64 @@ body.yos-esc-locked { overflow:hidden; }
 
       var path = PATHS[state.path];
 
-      flow.appendChild(renderAnswered('Slipping through:', path.label, function () {
-        track('diagnostic_answer_change', { diagnostic_path: state.path, question_id: 'path' });
-        state.path = null; state.answer = null; state.completed = false;
+      flow.appendChild(renderAnswered('Leaking:', path.label, function () {
+        track('diagnostic_answer_change', withBase({ question_id: 'entry' }));
+        state.path = null; state.answer = null; state.workflowSeen = false; state.resultOpen = false;
         persist(); render(true);
       }));
 
-      /* Step 2 — exactly one quantified follow-up. */
+      /* Step 2 — one insight, then exactly one measurable question. */
       if (!state.answer) {
-        var qStep = renderQuestion(path.question, function (opt) {
-          state.answer = { value: opt.value, label: opt.label, weight: opt.weight, insight: opt.insight };
+        var qStep = el('div', 'yos-dx__step');
+        var insight = renderInsight(path);
+        qStep.appendChild(insight);
+        var q = el('p', 'yos-dx__q', path.question.q);
+        q.style.marginTop = '1.4rem';
+        qStep.appendChild(q);
+        var inner = renderQuestion({ id: path.question.id, hideQ: true, q: path.question.q, options: path.question.options }, function (opt) {
+          state.answer = { value: opt.value, label: opt.label, weight: opt.weight, diagnosis: opt.diagnosis };
           persist();
-          track('diagnostic_answer', {
-            diagnostic_path: state.path, question_id: path.question.id, question_index: 1,
-            answer_value: opt.value, answer_label: opt.label, answer_weight: opt.weight
-          });
+          track('diagnostic_quantifier_select', withBase({
+            question_id: path.question.id, question_index: 1, answer_label: opt.label
+          }));
           render(true);
         });
+        var group = inner.querySelector('.yos-dx__options');
+        if (group) { group.removeAttribute('aria-labelledby'); group.setAttribute('aria-label', path.question.q); }
+        qStep.appendChild(inner);
         flow.appendChild(qStep);
-        focusTarget = qStep._focusTarget;
+        focusTarget = insight._focusTarget;
       } else {
         flow.appendChild(renderAnswered(path.question.q, state.answer.label, function () {
-          track('diagnostic_answer_change', { diagnostic_path: state.path, question_id: path.question.id, question_index: 1 });
-          state.answer = null; state.completed = false;
+          track('diagnostic_answer_change', withBase({ question_id: path.question.id, question_index: 1 }));
+          state.answer = null; state.workflowSeen = false; state.resultOpen = false;
           persist(); render(true);
         }));
 
-        /* Step 3 — insight + matched BizTech, revealed inline. */
-        var result = renderResult();
-        flow.appendChild(result);
-        focusTarget = result._focusTarget;
-        if (!state.completed) {
-          state.completed = true;
-          persist();
-          track('diagnostic_complete', {
-            diagnostic_path: state.path, diagnostic_band: band(state.answer.weight),
-            answer_value: state.answer.value, answer_weight: state.answer.weight,
-            recommended_biztech: BIZTECHS[path.biztech].name,
-            duration_ms: state.startedAt ? (Date.now() - state.startedAt) : null
-          });
+        if (!state.resultOpen) {
+          /* Step 3 — concrete workflow preview. */
+          var wf = renderWorkflow(path);
+          flow.appendChild(wf);
+          focusTarget = wf._focusTarget;
+          var wfKey = state.path + ':' + state.answer.value;
+          if (!firedWorkflow[wfKey]) {
+            firedWorkflow[wfKey] = true;
+            state.workflowSeen = true;
+            persist();
+            track('diagnostic_workflow_view', withBase({ workflow_steps: path.workflow.steps.length }));
+          }
+        } else {
+          /* Step 4 — shareable result moment. */
+          var res = renderResult(path);
+          flow.appendChild(res);
+          focusTarget = res._focusTarget;
+          var resKey = state.path + ':' + state.answer.value;
+          if (!firedResult[resKey]) {
+            firedResult[resKey] = true;
+            track('diagnostic_result_view', withBase({
+              duration_ms: state.startedAt ? (Date.now() - state.startedAt) : null
+            }));
+          }
         }
       }
 
