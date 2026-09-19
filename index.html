@@ -971,6 +971,24 @@ body.demo-interaction-first .yos-dx__hero { text-align:left; margin-bottom:2.25r
 body.demo-interaction-first .yos-dx__hero .kicker,
 body.demo-interaction-first .yos-dx__meta,
 body.demo-interaction-first .yos-dx__progress { display:none !important; }
+/* brand mark + orientation line: the only things above the question */
+.yos-dx__brand { display:none; }
+body.demo-interaction-first .yos-dx__brand {
+  display:flex; align-items:center; gap:.6rem; margin:0 0 1.15rem;
+}
+body.demo-interaction-first .yos-dx__brand-mark {
+  width:40px; height:40px; border-radius:9px; display:block;
+}
+body.demo-interaction-first .yos-dx__brand-word {
+  font-weight:800; font-size:1.06rem; letter-spacing:-.015em; color:#fff;
+}
+.yos-dx__orient { display:none; }
+body.demo-interaction-first .yos-dx__orient {
+  display:block; color:#8ea3be; font-size:clamp(.92rem,2.1vw,1.02rem);
+  line-height:1.55; max-width:34rem; margin:0 0 1.9rem;
+}
+body.demo-interaction-first .yos-dx__orient b { color:#dbe4f0; font-weight:700; }
+
 body.demo-interaction-first .yos-dx__hero h2 {
   color:#fff; font-size:clamp(1.85rem,5.2vw,3.05rem); line-height:1.1;
   margin:0 0 1.1rem; letter-spacing:-.025em; text-wrap:balance;
@@ -1153,6 +1171,15 @@ body.yos-esc-locked { overflow:hidden; }
   <section class="yos-dx" id="whats-eating-your-week" aria-labelledby="yos-dx-title">
     <div class="wrapper yos-dx__inner">
       <div class="yos-dx__hero">
+        <!-- Orientation: brand mark + who this is for. Nothing else above the question. -->
+        <div class="yos-dx__brand">
+          <img class="yos-dx__brand-mark" src="/assets/brand/youros-mark.webp" width="96" height="96" alt="YourOS" decoding="async">
+          <span class="yos-dx__brand-word">YourOS</span>
+        </div>
+        <p class="yos-dx__orient">
+          <b>Welcome to Your Operating System.</b>
+          You built the business. We help you grow it — with the operations and systems that carry the work you shouldn’t still be carrying.
+        </p>
         <div class="kicker">Welcome to YourOS</div>
         <h2 id="yos-dx-title">How much business are you losing while you’re busy running your business?</h2>
         <p class="yos-dx__sub">Where is it slipping through?</p>
@@ -1521,55 +1548,58 @@ body.yos-esc-locked { overflow:hidden; }
       id: 'path',
       hideQ: true,
       q: 'Where is it slipping through?',
+      /* Mature product order: Peter (website) first and default, then Penny,
+         then Garry. "Not sure" stays last as the catch-all. */
       options: [
-        { value: 'leads',   label: 'Leads I never get back to' },
-        { value: 'calls',   label: 'Calls I can’t answer in time' },
-        { value: 'quotes',  label: 'Quotes that go cold' },
         { value: 'website', label: 'A website I keep neglecting' },
+        { value: 'calls',   label: 'Calls I can’t answer in time' },
+        { value: 'leads',   label: 'Leads I never get back to' },
+        { value: 'quotes',  label: 'Quotes that go cold' },
         { value: 'unsure',  label: 'I’m not sure—I just know something is being missed' }
       ]
     };
 
+    /* Mature product order: Peter, then Penny, then Garry. */
     var BIZTECHS = {
-      garry: { name: 'Garry', role: 'Sales Follow-Up BizTech', href: '/biztechs/garry/', color: 'var(--garry)' },
+      peter: { name: 'Peter', role: 'Website BizTech',         href: '/biztechs/peter/', color: 'var(--peter)' },
       penny: { name: 'Penny', role: 'Front-Desk BizTech',      href: '/biztechs/penny/', color: 'var(--penny)' },
-      peter: { name: 'Peter', role: 'Website BizTech',         href: '/biztechs/peter/', color: 'var(--peter)' }
+      garry: { name: 'Garry', role: 'Sales Follow-Up BizTech', href: '/biztechs/garry/', color: 'var(--garry)' }
     };
 
     /* One path per opening choice. Each path asks exactly one quantified
        follow-up, then reveals the insight and the matched BizTech inline. */
     var PATHS = {
-      leads: {
-        label: 'Leads I never get back to',
-        biztech: 'garry',
+      website: {
+        label: 'A website I keep neglecting',
+        biztech: 'peter',
         question: {
-          id: 'lead_volume',
-          q: 'About how many leads a week never get a second touch?',
+          id: 'site_age',
+          q: 'When did you last change anything on your website?',
           options: [
             {
-              value: 'few', label: 'One or two a week', hint: 'The day just gets away from me.', weight: 1,
+              value: 'months', label: 'A few months back', hint: 'It’s a little behind.', weight: 1,
               insight: [
-                'Two a week is about a hundred a year — and every one of them contacted you first.',
-                'That is the cheapest pipeline you will ever have. No ad spend, no cold calling. It only needs somebody whose job is to answer while the person is still interested.'
+                'A few months is usually a few new reviews, a few finished jobs, and at least one service you now offer that the site never mentions.',
+                'A website is not a project you finish, it is inventory you keep current. The gap between what you actually do and what the site says is the part costing you.'
               ]
             },
             {
-              value: 'some', label: 'Around five a week', hint: 'More than I’d like to admit.', weight: 2,
+              value: 'year', label: 'Over a year ago', hint: 'I keep meaning to get to it.', weight: 2,
               insight: [
-                'Five a week is roughly 250 a year walking past your door with their hand already up.',
-                'At that rate you are past what memory can hold. This is not a discipline problem, it is a capacity problem — and capacity problems get fixed by adding somebody, not by trying harder.'
+                'A year-old site is a year of proof you earned and never published.',
+                'Visitors cannot tell “busy” from “closed.” A site that has not changed quietly suggests the business may not be active — and that impression forms before anybody reads a word.'
               ]
             },
             {
-              value: 'many', label: 'Ten or more—I’ve stopped counting', hint: 'It’s a pile now, not a list.', weight: 3,
+              value: 'never', label: 'I honestly can’t remember', hint: 'It’s been on my list forever.', weight: 3,
               insight: [
-                'Ten a week is 500 a year. If even one in ten would have bought, that is 50 jobs you already paid to generate.',
-                'Once the number is too big to count, it stops being a backlog and starts being your actual conversion rate. Nothing changes until follow-up belongs to someone full time.'
+                'If you cannot remember, it has been long enough that the site is describing a business you used to run.',
+                'The reason it never gets done is not the work — most edits take minutes. It is that nobody owns it, so it loses to every job that has a deadline.'
               ]
             }
           ]
         },
-        solution: 'Garry picks up every new lead the minute it lands, replies while they are still looking at their phone, and keeps checking in until they answer or tell you no. You get one short list a day: who replied, who went quiet, who is ready to book.'
+        solution: 'Peter clears the whole backlog in one pass, then you text changes the way you would text an employee — new reviews, photos, a service page — and they go live the same day.'
       },
 
       calls: {
@@ -1605,6 +1635,39 @@ body.yos-esc-locked { overflow:hidden; }
         solution: 'Penny answers every call and text — days, nights, weekends — finds out what the caller needs, books the job straight onto your calendar, and sends you only the messages that actually need you.'
       },
 
+      leads: {
+        label: 'Leads I never get back to',
+        biztech: 'garry',
+        question: {
+          id: 'lead_volume',
+          q: 'About how many leads a week never get a second touch?',
+          options: [
+            {
+              value: 'few', label: 'One or two a week', hint: 'The day just gets away from me.', weight: 1,
+              insight: [
+                'Two a week is about a hundred a year — and every one of them contacted you first.',
+                'That is the cheapest pipeline you will ever have. No ad spend, no cold calling. It only needs somebody whose job is to answer while the person is still interested.'
+              ]
+            },
+            {
+              value: 'some', label: 'Around five a week', hint: 'More than I’d like to admit.', weight: 2,
+              insight: [
+                'Five a week is roughly 250 a year walking past your door with their hand already up.',
+                'At that rate you are past what memory can hold. This is not a discipline problem, it is a capacity problem — and capacity problems get fixed by adding somebody, not by trying harder.'
+              ]
+            },
+            {
+              value: 'many', label: 'Ten or more—I’ve stopped counting', hint: 'It’s a pile now, not a list.', weight: 3,
+              insight: [
+                'Ten a week is 500 a year. If even one in ten would have bought, that is 50 jobs you already paid to generate.',
+                'Once the number is too big to count, it stops being a backlog and starts being your actual conversion rate. Nothing changes until follow-up belongs to someone full time.'
+              ]
+            }
+          ]
+        },
+        solution: 'Garry picks up every new lead the minute it lands, replies while they are still looking at their phone, and keeps checking in until they answer or tell you no. You get one short list a day: who replied, who went quiet, who is ready to book.'
+      },
+
       quotes: {
         label: 'Quotes that go cold',
         biztech: 'garry',
@@ -1636,39 +1699,6 @@ body.yos-esc-locked { overflow:hidden; }
           ]
         },
         solution: 'Garry follows every quote you send — a check-in at day two, day five, and day twelve, written in your voice — and tells you the moment somebody is ready to sign. Nothing sits untouched past 48 hours.'
-      },
-
-      website: {
-        label: 'A website I keep neglecting',
-        biztech: 'peter',
-        question: {
-          id: 'site_age',
-          q: 'When did you last change anything on your website?',
-          options: [
-            {
-              value: 'months', label: 'A few months back', hint: 'It’s a little behind.', weight: 1,
-              insight: [
-                'A few months is usually a few new reviews, a few finished jobs, and at least one service you now offer that the site never mentions.',
-                'A website is not a project you finish, it is inventory you keep current. The gap between what you actually do and what the site says is the part costing you.'
-              ]
-            },
-            {
-              value: 'year', label: 'Over a year ago', hint: 'I keep meaning to get to it.', weight: 2,
-              insight: [
-                'A year-old site is a year of proof you earned and never published.',
-                'Visitors cannot tell “busy” from “closed.” A site that has not changed quietly suggests the business may not be active — and that impression forms before anybody reads a word.'
-              ]
-            },
-            {
-              value: 'never', label: 'I honestly can’t remember', hint: 'It’s been on my list forever.', weight: 3,
-              insight: [
-                'If you cannot remember, it has been long enough that the site is describing a business you used to run.',
-                'The reason it never gets done is not the work — most edits take minutes. It is that nobody owns it, so it loses to every job that has a deadline.'
-              ]
-            }
-          ]
-        },
-        solution: 'Peter clears the whole backlog in one pass, then you text changes the way you would text an employee — new reviews, photos, a service page — and they go live the same day.'
       },
 
       unsure: {
