@@ -953,7 +953,21 @@
   }
   </script>
 </head>
-<body>
+<style>
+body.demo-interaction-first > header, body.demo-interaction-first > .yos-header, body.demo-interaction-first main > :not(#whats-eating-your-week), body.demo-interaction-first footer { display:none !important; }
+body.demo-interaction-first { background:#101b2d; }
+body.demo-interaction-first .yos-dx { min-height:100vh; padding:clamp(3rem,10vh,8rem) 1rem; display:flex; align-items:flex-start; }
+body.demo-interaction-first .yos-dx__inner { width:min(760px,100%); margin:auto; }
+body.demo-interaction-first .yos-dx__hero { text-align:center; }
+body.demo-interaction-first .yos-dx__hero .kicker { color:#9ed8c1; }
+body.demo-interaction-first .yos-dx__hero h2 { color:#fff; font-size:clamp(2.3rem,6vw,4.8rem); line-height:1.02; margin:.5rem 0 1rem; }
+body.demo-interaction-first .yos-dx__sub { color:#d8e2ef; max-width:34rem; margin:0 auto 1.5rem; }
+body.demo-interaction-first .yos-dx__meta { display:none; }
+body.demo-interaction-first .yos-dx__board { margin-top:2rem; }
+body.demo-interaction-first .yos-dx__welcome { text-align:center; padding:1.5rem; }
+body.demo-interaction-first .yos-dx__welcome p { color:#d8e2ef; }
+</style>
+<body class="demo-interaction-first">
   <nav class="yos-header" aria-label="Primary navigation">
     <a class="yos-header__brand" href="/">
       <img src="/assets/brand/youros-mark.webp" width="96" height="96" alt="YourOS">
@@ -1040,9 +1054,9 @@
   <section class="yos-dx" id="whats-eating-your-week" aria-labelledby="yos-dx-title">
     <div class="wrapper yos-dx__inner">
       <div class="yos-dx__hero">
-        <div class="kicker">60-Second Diagnostic</div>
-        <h2 id="yos-dx-title">What's quietly eating 10 hours of your week?</h2>
-        <p class="yos-dx__sub">Three questions. You'll get an honest read on which job to hand off first—and what it's costing you to keep doing it yourself.</p>
+        <div class="kicker">Welcome to YourOS</div>
+        <h2 id="yos-dx-title">Where could your business grow if AI owned one job?</h2>
+        <p class="yos-dx__sub">Choose a direction. We’ll ask one useful question at a time and reveal only what fits.</p>
         <div class="yos-dx__meta">
           <span>No email required</span>
           <span>No signup</span>
@@ -1403,6 +1417,7 @@
     if (!flow || !progressEl) return;
 
     var DIAGNOSTIC_ID = 'homepage_week_diagnostic';
+    var welcomed = false;
 
     var PATH_QUESTION = {
       id: 'path',
@@ -1774,6 +1789,20 @@
       var previousCount = flow.childElementCount;
       flow.innerHTML = '';
       var focusTarget = null;
+
+      if (!welcomed) {
+        var welcome = document.createElement('div');
+        welcome.className = 'yos-dx__welcome';
+        welcome.innerHTML = '<p>Ready to find your first handoff?</p><button class="cta" type="button">Start with one question</button>';
+        welcome.querySelector('button').addEventListener('click', function () {
+          welcomed = true;
+          track('diagnostic_welcome_continue', {});
+          render(true);
+        });
+        flow.appendChild(welcome);
+        progressEl.innerHTML = '';
+        return;
+      }
 
       if (!state.path) {
         var step = renderQuestion(PATH_QUESTION, function (opt) {
