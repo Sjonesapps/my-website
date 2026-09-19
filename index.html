@@ -814,6 +814,8 @@
       font-size: 1.22rem; font-weight: 800; color: var(--text);
       letter-spacing: -.01em; margin-bottom: 1rem; line-height: 1.3;
     }
+    /* focus landing targets are non-interactive; they are focused only to announce new content */
+    .yos-dx__q:focus, .yos-dx__result h3:focus { outline: none; }
     .yos-dx__options { display: grid; gap: .65rem; }
     .yos-dx__opt {
       display: block; width: 100%; text-align: left; cursor: pointer;
