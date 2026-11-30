@@ -15,6 +15,15 @@ document.addEventListener('DOMContentLoaded', () => {
     document.head.appendChild(analyticsScript);
   }
 
+  // Acquisition attribution must run on every page, including pages without the
+  // shared header, because the landing page is where the campaign data arrives.
+  if (!document.querySelector('script[data-youros-attribution]')) {
+    const attributionScript = document.createElement('script');
+    attributionScript.dataset.yourosAttribution = 'true';
+    attributionScript.src = '/assets/attribution.js';
+    document.head.appendChild(attributionScript);
+  }
+
   const header = document.querySelector('.yos-header');
   if (!header) return;
 

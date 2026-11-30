@@ -289,8 +289,27 @@
         <h2 id="audit-form-title">Find the BizTech your business needs</h2>
         <p class="muted">Four quick fields. Tell us which work needs an owner, and we will recommend the BizTech best suited to take it off your plate.</p>
 
-        <form action='/thank-you' id='workflow-audit-form' method='POST' name='growth-systems-conversation'>
+        <form action='/thank-you' id='workflow-audit-form' method='POST' name='growth-systems-conversation' data-youros-attribution="true">
           <input type="hidden" name="form-name" value="growth-systems-conversation">
+          <!-- Acquisition attribution. Filled by /assets/attribution.js; present in markup because Netlify Forms only records fields that exist at deploy time. -->
+          <input type="hidden" name="attr_utm_source" value="">
+          <input type="hidden" name="attr_utm_medium" value="">
+          <input type="hidden" name="attr_utm_campaign" value="">
+          <input type="hidden" name="attr_utm_term" value="">
+          <input type="hidden" name="attr_utm_content" value="">
+          <input type="hidden" name="attr_gclid" value="">
+          <input type="hidden" name="attr_fbclid" value="">
+          <input type="hidden" name="attr_msclkid" value="">
+          <input type="hidden" name="attr_channel" value="">
+          <input type="hidden" name="attr_referrer" value="">
+          <input type="hidden" name="attr_landing_path" value="">
+          <input type="hidden" name="attr_first_touch_channel" value="">
+          <input type="hidden" name="attr_first_touch_source" value="">
+          <input type="hidden" name="attr_first_touch_campaign" value="">
+          <input type="hidden" name="attr_first_touch_landing_path" value="">
+          <input type="hidden" name="attr_first_touch_at" value="">
+          <input type="hidden" name="attr_last_touch_at" value="">
+          <input type="hidden" name="attr_session_count" value="">
           <p class="hidden">
             <label>Do not fill this out if you are human: <input name="bot-field"></label>
           </p>
