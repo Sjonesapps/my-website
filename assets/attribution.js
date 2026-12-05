@@ -55,6 +55,8 @@
     LEAD_FORM_STARTED: 'lead_form_started',
     // Qualified: the lead described the job, not just left contact details.
     QUALIFIED_LEAD_SUBMITTED: 'qualified_lead_submitted',
+    // Primary contact intent: a visitor starts a call, text, or email to a BizTech.
+    CONTACT_CLICKED: 'biztech_contact_click',
   };
 
   function clean(value) {
@@ -290,6 +292,24 @@
     return Boolean(describing && clean(describing.value).length >= 20);
   }
 
+  function contactDetails(href, label) {
+    const rawHref = clean(href);
+    const normalizedHref = rawHref.toLowerCase();
+    const normalizedLabel = clean(label).toLowerCase();
+    let contactMethod = '';
+    if (normalizedHref.startsWith('tel:')) contactMethod = 'call';
+    else if (normalizedHref.startsWith('sms:')) contactMethod = 'text';
+    else if (normalizedHref.startsWith('mailto:')) contactMethod = 'email';
+    else return null;
+
+    let biztech = 'unknown';
+    if (normalizedHref.includes('peter@youros.app') || normalizedLabel.includes('peter')) biztech = 'peter';
+    else if (normalizedHref.includes('garry@youros.app') || normalizedLabel.includes('garry')) biztech = 'garry';
+    else if (normalizedHref.includes('4352701422') || normalizedLabel.includes('penny')) biztech = 'penny';
+
+    return { contact_method: contactMethod, biztech };
+  }
+
   function wireForms() {
     decorateAllForms();
 
@@ -328,6 +348,31 @@
     );
   }
 
+  function wireContacts() {
+    document.addEventListener(
+      'click',
+      (event) => {
+        const link = event.target.closest && event.target.closest('a[href]');
+        if (!link) return;
+        const details = contactDetails(link.getAttribute('href') || '', link.textContent || '');
+        if (!details) return;
+        emit(CONVERSION_EVENTS.CONTACT_CLICKED, Object.assign(details, {
+          page_path: globalThis.location.pathname,
+          cta_id: clean(link.id || link.dataset.ctaId || ''),
+          // Use a controlled enum, not rendered text that may contain a phone
+          // number or email address.
+          cta_label: details.contact_method + '_' + details.biztech,
+        }));
+      },
+      { passive: true }
+    );
+  }
+
+  function wireBrowser() {
+    wireForms();
+    wireContacts();
+  }
+
   function init(options) {
     if (initialized) return current;
     const opts = options || {};
@@ -343,9 +388,9 @@
     initialized = true;
 
     if (doc.readyState === 'loading') {
-      doc.addEventListener('DOMContentLoaded', wireForms, { once: true });
+      doc.addEventListener('DOMContentLoaded', wireBrowser, { once: true });
     } else {
-      wireForms();
+      wireBrowser();
     }
     return current;
   }
@@ -363,6 +408,7 @@
     hasSignal,
     reduceTouch,
     toFields,
+    contactDetails,
     // Browser surface.
     init,
     record,
