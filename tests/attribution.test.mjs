@@ -128,7 +128,24 @@ test('conversion event names are explicit and stable', () => {
     LEAD_SUBMITTED: 'lead_submitted',
     LEAD_FORM_STARTED: 'lead_form_started',
     QUALIFIED_LEAD_SUBMITTED: 'qualified_lead_submitted',
+    CONTACT_CLICKED: 'biztech_contact_click',
   });
+});
+
+test('contact links map to privacy-safe conversion dimensions', () => {
+  assert.deepEqual(attribution.contactDetails('tel:+14352701422', 'Call Penny'), {
+    contact_method: 'call',
+    biztech: 'penny',
+  });
+  assert.deepEqual(attribution.contactDetails('sms:+14352701422', 'Text Penny'), {
+    contact_method: 'text',
+    biztech: 'penny',
+  });
+  assert.deepEqual(attribution.contactDetails('mailto:peter@youros.app?subject=Hire', 'Email'), {
+    contact_method: 'email',
+    biztech: 'peter',
+  });
+  assert.equal(attribution.contactDetails('/hire-a-biztech/', 'Hire a BizTech'), null);
 });
 
 // ---------------------------------------------------------------------------
