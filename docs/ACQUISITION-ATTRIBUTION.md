@@ -40,7 +40,7 @@ click while `utm_medium` is a hand-typed label.
 
 ## 2. Conversion events (explicit definition)
 
-These three names are the contract between the website, GA4, and The Grid.
+These four names are the contract between the website, GA4, and The Grid.
 Adding a CTA does not add an event. A new event name is a deliberate change to
 `CONVERSION_EVENTS` in `assets/attribution.js` and to this table.
 
@@ -49,13 +49,14 @@ Adding a CTA does not add an event. A new event name is a deliberate change to
 | `lead_form_started` | first focus of a field in a lead form | intent, **not** a lead |
 | `lead_submitted` | a lead form is submitted with a name and valid email | **primary conversion** |
 | `qualified_lead_submitted` | the same submission also describes the job in 20+ characters | **primary conversion, qualified** |
+| `biztech_contact_click` | a visitor starts a call, text, or email to a BizTech | **primary contact conversion** |
 
 Every event carries the flattened attribution fields, `form_name`, and
 `page_path`. Pre-existing `cta_click` and GA4 `form_start` / `form_submit` events
 on the homepage are left untouched, so no current reporting breaks.
 
 Recommended GA4 setup after merge (manual, in the GA4 UI, no code change):
-mark `lead_submitted` and `qualified_lead_submitted` as key events.
+mark `lead_submitted`, `qualified_lead_submitted`, and `biztech_contact_click` as key events.
 
 ## 3. The Grid row schema
 
