@@ -43,4 +43,14 @@
     </div>
   </section>
   <footer><nav class="yos-footer-key-links" aria-label="Footer navigation"><a href="/">Home</a><a href="/biztechs/">BizTechs</a><a href="/biztechs/peter/">Peter</a><a href="/biztechs/garry/">Garry</a><a href="/blog/">Blog</a><a href="/how-it-works/">How It Works</a><a href="/results/">Results</a><a href="/pricing/">Pricing</a></nav><div class="wrap"><a href="/">YourOS</a><a href="/how-it-works/">How It Works</a><a href='/terms'>Terms</a></div></footer>  <script src="/site-header.js" defer></script>
+  <script>
+    (() => {
+      const requested = new URLSearchParams(window.location.search).get("biztech");
+      if (!requested) return;
+      const select = document.querySelector("select[name=\"biztech\"]");
+      if (!select) return;
+      const option = Array.from(select.options).find((item) => item.value.toLowerCase() === requested.toLowerCase());
+      if (option) select.value = option.value;
+    })();
+  </script>
 </body></html>
